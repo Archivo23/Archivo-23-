@@ -824,7 +824,7 @@
         managerEl.innerHTML = '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted); margin-bottom:8px;">TODOS TUS RECORDATORIOS FIJOS:</div>' +
           appState.recurring.map(r => '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:13px;">' +
             '<span>' + escapeHtml(r.title) + '</span>' +
-            '<button type="button" onclick="deleteRecurring('' + r.id + '')" class="font-mono-ed" style="background:none; border:none; color:#B83256; font-size:11px; cursor:pointer;">Borrar</button>' +
+            '<button type="button" onclick="deleteRecurring(\'' + r.id + '\')" class="font-mono-ed" style="background:none; border:none; color:#B83256; font-size:11px; cursor:pointer;">Borrar</button>' +
           '</div>').join('');
       } else {
         managerEl.classList.add('hidden');
@@ -837,14 +837,14 @@
       } else {
         taskContainer.innerHTML = todayTasks.map(t => {
           return '<div class="task-row ' + (t.done ? 'done' : '') + '">' +
-            '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleTaskDone('' + t.id + '')">' +
+            '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleTaskDone(\'' + t.id + '\')">' +
               '<span class="check-circle ' + (t.done ? 'checked' : '') + '">' + (t.done ? SVGS.check : '') + '</span>' +
               '<div><div class="task-title" style="font-size:14px; font-weight:500;">' + escapeHtml(t.title) + '</div>' +
               '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + escapeHtml(t.category || 'Misión') + '</div></div>' +
             '</div>' +
             '<div style="display:flex; gap:6px;">' +
-              (!t.done ? '<button type="button" onclick="postponeTaskTomorrow('' + t.id + '')" class="font-mono-ed" style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:8px; padding:4px 7px; font-size:10px; color:var(--ink); cursor:pointer;" title="Pasar a mañana">Mañana</button>' : '') +
-              '<button type="button" onclick="deleteTask('' + t.id + '')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:12px; cursor:pointer;">×</button>' +
+              (!t.done ? '<button type="button" onclick="postponeTaskTomorrow(\'' + t.id + '\')" class="font-mono-ed" style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:8px; padding:4px 7px; font-size:10px; color:var(--ink); cursor:pointer;" title="Pasar a mañana">Mañana</button>' : '') +
+              '<button type="button" onclick="deleteTask(\'' + t.id + '\')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:12px; cursor:pointer;">×</button>' +
             '</div>' +
           '</div>';
         }).join('');
@@ -920,7 +920,7 @@
         }).join('');
 
         const cls = 'cal-cell' + (iso === todayISO ? ' is-today' : '') + (iso === selectedCalISO ? ' selected' : '');
-        html += '<button type="button" class="' + cls + '" onclick="selectCalDay('' + iso + '')">' +
+        html += '<button type="button" class="' + cls + '" onclick="selectCalDay(\'' + iso + '\')">' +
           '<span>' + d + '</span>' +
           '<span class="cal-dots">' + dotsHtml + '</span>' +
         '</button>';
@@ -942,7 +942,7 @@
           return '<div class="task-row" style="border-left: 4px solid ' + color + ';">' +
             '<div><strong style="font-size:14px;">' + escapeHtml(ev.title) + '</strong>' +
             '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + label + (ev.time ? ' · ' + ev.time : '') + '</div></div>' +
-            '<button type="button" onclick="deleteEvent('' + ev.id + '')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:14px; cursor:pointer;">×</button>' +
+            '<button type="button" onclick="deleteEvent(\'' + ev.id + '\')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:14px; cursor:pointer;">×</button>' +
           '</div>';
         }).join('');
       }
