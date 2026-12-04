@@ -511,27 +511,114 @@
       </div>
     </section>
 
-    <!-- VISTA 3: CICLO (PRÓXIMO PASO 3) -->
+   <!-- VISTA 3: CICLO POR 4 FASES & AUTOCUIDADO -->
     <section id="view-ciclo" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 3 · Próximo</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Seguimiento por 4 Fases & Autocuidado</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          En cuanto me des el visto bueno a este Paso 2, activamos aquí el seguimiento de tu periodo (Menstrual, Folicular, Ovulatoria, Lútea) con registro de síntomas y consejos de alimentación y ejercicio.
-        </p>
+      <div class="ed-card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+          <div>
+            <span class="ed-pill" id="cycle-day-pill" style="margin-bottom: 8px;">Día 1 · Fase Menstrual</span>
+            <h3 class="font-serif-ed" id="cycle-phase-title" style="font-size: 28px; margin: 0;">Fase Menstrual</h3>
+          </div>
+          <button type="button" onclick="logPeriodToday()" class="ed-btn-soft" style="font-size: 11px; white-space: nowrap;">
+            Me ha bajado hoy
+          </button>
+        </div>
+
+        <p id="cycle-phase-summary" style="font-size: 13.5px; color: var(--ink-muted); margin: 0; line-height: 1.55;"></p>
+
+        <div class="scallop-divider"></div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Última regla</label>
+            <input type="date" id="cycle-last-start" onchange="updateCycleSettings()" style="width: 100%; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-elevated); color: var(--ink); font-size: 13px;" />
+          </div>
+          <div>
+            <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Duración ciclo (días)</label>
+            <input type="number" id="cycle-length-input" min="21" max="42" value="28" onchange="updateCycleSettings()" style="width: 100%; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-elevated); color: var(--ink); font-size: 13px;" />
+          </div>
+        </div>
+
+        <!-- Selector visual de las 4 fases -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;" id="cycle-phase-tabs">
+          <button type="button" onclick="previewCyclePhase(0)" class="ed-btn-soft cycle-tab-btn" data-phase="0" style="font-size: 11px; padding: 8px 4px;">1. Menstrual</button>
+          <button type="button" onclick="previewCyclePhase(1)" class="ed-btn-soft cycle-tab-btn" data-phase="1" style="font-size: 11px; padding: 8px 4px;">2. Folicular</button>
+          <button type="button" onclick="previewCyclePhase(2)" class="ed-btn-soft cycle-tab-btn" data-phase="2" style="font-size: 11px; padding: 8px 4px;">3. Ovulatoria</button>
+          <button type="button" onclick="previewCyclePhase(3)" class="ed-btn-soft cycle-tab-btn" data-phase="3" style="font-size: 11px; padding: 8px 4px;">4. Lútea</button>
+        </div>
+
+        <!-- Recomendaciones de la fase -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="task-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <span class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Deporte & Movimiento</span>
+            <p id="cycle-rec-sport" style="font-size: 13px; margin: 0; line-height: 1.5;"></p>
+          </div>
+          <div class="task-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <span class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Alimentación recomendada</span>
+            <p id="cycle-rec-food" style="font-size: 13px; margin: 0; line-height: 1.5;"></p>
+          </div>
+          <div class="task-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <span class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Qué evitar para reducir molestias</span>
+            <p id="cycle-rec-avoid" style="font-size: 13px; margin: 0; line-height: 1.5;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registro diario de síntomas y energía -->
+      <div class="ed-card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+        <span class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Registro físico de hoy</span>
+        <div id="cycle-symptoms-grid" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
       </div>
     </section>
 
-    <!-- VISTA 4: DIARIO & NOTAS (PRÓXIMO PASO 4) -->
+    <!-- VISTA 4: DIARIO MULTIMODAL & NOTAS RÁPIDAS -->
     <section id="view-diario" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 4 · Próximo</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Diario Multimodal & Notas Rápidas</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          Aquí añadiremos tu cápsula diaria con fotos Polaroid, grabadora de voz y texto, junto con tu bloc de notas rápidas.
-        </p>
+      <div class="ed-card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <span class="ed-pill" style="margin-bottom: 6px;">Cápsula del día</span>
+            <h3 class="font-serif-ed" style="font-size: 28px; margin: 0;">Diario & Recuerdos</h3>
+          </div>
+          <button type="button" onclick="nextNightPrompt()" class="ed-btn-soft" style="font-size: 11px;">Pregunta guía</button>
+        </div>
+
+        <!-- Selector de estado de ánimo ilustrado (sin emojis) -->
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;">Estado del momento</label>
+          <div id="diary-mood-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
+        </div>
+
+        <!-- Pregunta nocturna -->
+        <div id="diary-prompt-box" class="task-row" style="font-size: 13px; color: var(--ink-muted); font-style: italic;"></div>
+
+        <!-- Texto libre -->
+        <textarea id="diary-text-input" rows="4" placeholder="Escribe cómo ha ido tu día, una idea rápida o tu cierre antes de dormir..." style="width: 100%; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-elevated); color: var(--ink); font-size: 14px; resize: vertical; font-family: inherit;"></textarea>
+
+        <!-- Botones de foto Polaroid y grabadora de voz -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <label class="ed-btn-soft" style="cursor: pointer; text-align: center; font-size: 12px;">
+            Añadir foto
+            <input type="file" accept="image/*" onchange="handleDiaryPhoto(event)" class="hidden" />
+          </label>
+          <button type="button" id="btn-record-audio" onclick="toggleDiaryRecording()" class="ed-btn-soft" style="font-size: 12px;">
+            Grabar nota de voz
+          </button>
+        </div>
+
+        <!-- Previsualización de foto o audio antes de guardar -->
+        <div id="diary-draft-media" class="hidden" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+        <button type="button" onclick="saveDiaryEntry()" class="ed-btn-soft" style="width: 100%; padding: 12px; font-weight: 600; background: var(--ink); color: var(--bg-paper);">
+          Guardar en mi archivo
+        </button>
       </div>
-    </section>
+
+      <!-- Historial de recuerdos guardados -->
+      <div class="ed-card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+        <span class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Páginas guardadas</span>
+        <div id="diary-entries-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </div>
+    </section>n>
 
     <!-- VISTA 5: ESTUDIO VISUAL & COPIAS DE SEGURIDAD -->
     <section id="view-estudio" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
