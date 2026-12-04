@@ -55,10 +55,7 @@
       --accent-4: #9BB1C4;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -87,7 +84,6 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0.42;
-      transition: background 0.4s ease;
     }
     body.theme-dark .aura-orb { opacity: 0.16; }
 
@@ -121,14 +117,15 @@
       border: 1px solid var(--line-strong);
       font-family: 'Space Mono', monospace;
       font-size: 10px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       background: var(--bg-elevated);
+      color: var(--ink);
     }
 
-    .ed-input {
+    .ed-input, .ed-select {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid var(--line-strong);
       background: var(--bg-paper);
@@ -136,27 +133,25 @@
       font-family: inherit;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s ease;
     }
-    .ed-input:focus { border-color: var(--ink); }
+    .ed-input:focus, .ed-select:focus { border-color: var(--ink); }
 
     .ed-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 14px;
       border: 1px solid var(--ink);
       background: var(--ink);
       color: var(--bg-paper);
       font-family: 'Space Mono', monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .ed-btn:active { transform: scale(0.98); }
 
@@ -164,20 +159,102 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 13px;
       border: 1px solid var(--line-strong);
       background: var(--bg-elevated);
       color: var(--ink);
       font-family: 'Space Mono', monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
     .ed-btn-soft:active { transform: scale(0.98); }
 
+    /* Tareas y hábitos */
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      transition: opacity 0.2s ease;
+    }
+    .task-row.done { opacity: 0.55; }
+    .task-row.done .task-title { text-decoration: line-through; }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: transparent;
+      color: #1E1E1C;
+    }
+    .check-circle.checked {
+      background: var(--accent-1);
+    }
+
+    /* Días de la semana para recurrencia */
+    .day-chip {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .day-chip.selected {
+      background: var(--accent-3);
+      color: #1E1E1C;
+      font-weight: 700;
+      border-color: #1E1E1C;
+    }
+
+    /* Calendario mensual */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .cal-cell.other-month { opacity: 0.3; }
+    .cal-cell.is-today { border: 2px solid var(--ink); font-weight: 700; }
+    .cal-cell.selected {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      color: #1E1E1C;
+      font-weight: 700;
+    }
+    .cal-dots { display: flex; gap: 3px; height: 5px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+    /* Barra inferior */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
@@ -195,7 +272,6 @@
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
       z-index: 50;
     }
-
     .nav-item {
       display: flex;
       flex-direction: column;
@@ -210,9 +286,7 @@
       font-family: 'Space Mono', monospace;
       font-size: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-
     .nav-item.active {
       background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
       color: #1E1E1C;
@@ -227,67 +301,59 @@
   <div class="aura-orb" style="width: 340px; height: 340px; top: -90px; right: -80px; background: var(--accent-2);"></div>
   <div class="aura-orb" style="width: 320px; height: 320px; bottom: 40px; left: -100px; background: var(--accent-1);"></div>
 
-  <!-- PANTALLA 1: ACCESO PRIVADO -->
+  <!-- =========================================================
+       PANTALLA 1: ACCESO PRIVADO (SIN HUELLA, RÁPIDO)
+       ========================================================= -->
   <main id="lock-screen" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; z-index: 2;">
-    <div class="ed-card" style="width: 100%; max-width: 420px; padding: 32px 26px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+    <div class="ed-card" style="width: 100%; max-width: 410px; padding: 30px 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
         <span class="ed-pill">100% Offline</span>
-        <span class="font-mono-ed" style="font-size: 11px; color: var(--ink-muted);">MEMORIA LOCAL</span>
+        <span class="font-mono-ed" style="font-size: 11px; color: var(--ink-muted);">USO PERSONAL</span>
       </div>
 
-      <div id="brand-emblem" style="width: 68px; height: 68px; margin-bottom: 14px;"></div>
+      <div id="brand-emblem" style="width: 64px; height: 64px; margin-bottom: 12px;"></div>
 
-      <h1 class="font-serif-ed" style="font-size: 46px; line-height: 0.95; margin: 0 0 8px 0; font-style: italic;">Archivo // 23</h1>
-      <p id="lock-subtitle" style="font-size: 14px; color: var(--ink-muted); margin: 0 0 22px 0; line-height: 1.5;">
-        Tu cuaderno privado de vida adulta, ciclo y memoria diaria. Todo guardado únicamente en este teléfono.
+      <h1 class="font-serif-ed" style="font-size: 44px; line-height: 0.95; margin: 0 0 8px 0; font-style: italic;">Archivo // 23</h1>
+      <p id="lock-subtitle" style="font-size: 14px; color: var(--ink-muted); margin: 0 0 20px 0; line-height: 1.5;">
+        Tu espacio privado de organización diaria, ciclo y recuerdos. Guardado solo en este dispositivo.
       </p>
 
-      <div class="scallop-divider" style="margin-bottom: 20px;"></div>
+      <div class="scallop-divider" style="margin-bottom: 18px;"></div>
 
-      <!-- Formulario de primera configuración -->
+      <!-- Primera vez -->
       <form id="setup-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
           <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Tu nombre o alias</label>
           <input type="text" id="setup-name" class="ed-input" placeholder="Ej. Clara" required />
         </div>
         <div>
-          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Crea una contraseña o PIN local</label>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Crea tu contraseña o PIN</label>
           <input type="password" id="setup-pass" class="ed-input" placeholder="Mínimo 4 caracteres" minlength="4" required />
         </div>
-        <label style="display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--bg-elevated); font-size: 13px; cursor: pointer;">
-          <input type="checkbox" id="setup-bio-opt" checked style="width: 18px; height: 18px; accent-color: #1E1E1C;" />
-          <span>Activar también entrada con <strong>huella / FaceID</strong> del dispositivo</span>
-        </label>
-        <p id="setup-msg" class="font-mono-ed hidden" style="font-size: 11px; color: #B83256; margin: 0;"></p>
-        <button type="submit" class="ed-btn" style="width: 100%; margin-top: 4px;">Crear mi archivo privado</button>
+        <button type="submit" class="ed-btn" style="width: 100%; margin-top: 4px;">Entrar a mi archivo</button>
       </form>
 
-      <!-- Caja de desbloqueo -->
-      <div id="unlock-box" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
-        <button type="button" id="btn-biometric-login" class="ed-btn" style="width: 100%; background: linear-gradient(135deg, var(--accent-1), var(--accent-3)); color: #1E1E1C; border-color: var(--ink);">
-          <span id="icon-fingerprint" style="width: 18px; height: 18px; display: inline-flex;"></span>
-          Entrar con Huella / FaceID
-        </button>
-
-        <form id="unlock-form" style="display: flex; flex-direction: column; gap: 10px;">
-          <label class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">O entra con tu contraseña local</label>
-          <div style="display: flex; gap: 8px;">
-            <input type="password" id="unlock-pass" class="ed-input" placeholder="••••••••" required />
-            <button type="submit" class="ed-btn-soft">Abrir</button>
-          </div>
-        </form>
+      <!-- Ya creado -->
+      <form id="unlock-form" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+        <label class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Introduce tu contraseña o PIN</label>
+        <input type="password" id="unlock-pass" class="ed-input" placeholder="••••••••" required />
         <p id="unlock-error" class="font-mono-ed hidden" style="font-size: 11px; color: #B83256; margin: 0;"></p>
-      </div>
+        <button type="submit" class="ed-btn" style="width: 100%;">Abrir archivo</button>
+      </form>
     </div>
   </main>
 
-  <!-- PANTALLA 2: APLICACIÓN PRINCIPAL -->
-  <div id="app-shell" class="hidden" style="max-width: 680px; margin: 0 auto; padding: 20px 18px 110px 18px; position: relative; z-index: 2;">
-    <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px;">
+  <!-- =========================================================
+       PANTALLA 2: APLICACIÓN PRINCIPAL
+       ========================================================= -->
+  <div id="app-shell" class="hidden" style="max-width: 660px; margin: 0 auto; padding: 18px 16px 110px 16px; position: relative; z-index: 2;">
+    
+    <!-- Cabecera -->
+    <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
       <div>
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
           <span class="ed-pill" id="header-date-pill">HOY</span>
-          <span class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted);" id="db-status-label">DB LOCAL LISTA</span>
+          <span class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted);" id="header-progress-text">0% COMPLETADO</span>
         </div>
         <h2 class="font-serif-ed" style="font-size: 36px; line-height: 1; margin: 0;">Hola, <span id="user-display-name" style="font-style: italic;">Archivo</span></h2>
       </div>
@@ -296,58 +362,89 @@
         <button type="button" onclick="switchTab('estudio')" class="ed-btn-soft" style="padding: 10px 12px;" title="Estudio Visual">
           <span id="icon-palette" style="width: 18px; height: 18px; display: inline-flex;"></span>
         </button>
-        <button type="button" onclick="lockApp()" class="ed-btn-soft" style="padding: 10px 12px;" title="Bloquear archivo">
+        <button type="button" onclick="lockApp()" class="ed-btn-soft" style="padding: 10px 12px;" title="Bloquear">
           <span id="icon-lock" style="width: 18px; height: 18px; display: inline-flex;"></span>
         </button>
       </div>
     </header>
 
+    <!-- =======================================================
+         VISTA 1: HOY (MISIONES + RECORDATORIOS RECURRENTES)
+         ======================================================= -->
     <section id="view-hoy" class="tab-view" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 1 · Base Lista</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Centro de Misiones & Hábitos Diarios</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          En el <strong>Paso 2</strong> activaremos aquí tus misiones del día, el anillo de progreso y tus <strong>recordatorios recurrentes</strong> (como tomar tus suplementos cada día sin tener que escribirlos de nuevo).
-        </p>
+      
+      <!-- Tarjeta de Progreso Gamificado -->
+      <div class="ed-card" style="padding: 18px 20px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px;">
+          <div>
+            <span class="ed-pill" id="level-badge" style="margin-bottom: 6px;">NIVEL 1 · EN MARCHA</span>
+            <h3 class="font-serif-ed" style="font-size: 26px; margin: 0;">Tu hoja de ruta de hoy</h3>
+            <p id="daily-quote" style="font-size: 13px; color: var(--ink-muted); margin: 4px 0 0 0;">Paso a paso, sin prisas pero con intención.</p>
+          </div>
+          <!-- Anillo SVG de progreso -->
+          <div style="position: relative; width: 64px; height: 64px; flex-shrink: 0;">
+            <svg viewBox="0 0 36 36" style="width: 64px; height: 64px; transform: rotate(-90deg);">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--line-strong)" stroke-width="3" />
+              <path id="progress-ring-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span id="progress-ring-pct" class="font-mono-ed" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">0%</span>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section id="view-agenda" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 2 · Próximo</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Calendario de Quedadas, Eventos y Festivos</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          Aquí organizaremos tus planes sociales, citas de vida adulta y días festivos sin trabajo conectados con tu vista diaria.
-        </p>
+      <!-- Planes de Agenda que tocan hoy -->
+      <div id="today-events-card" class="ed-card hidden" style="padding: 18px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span class="ed-pill" style="background: var(--accent-2); color: #1E1E1C;">Agenda de hoy</span>
+          <button type="button" onclick="switchTab('agenda')" class="font-mono-ed" style="background: none; border: none; color: var(--ink-muted); font-size: 11px; text-decoration: underline; cursor: pointer;">Ver mes</button>
+        </div>
+        <div id="today-events-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
-    </section>
 
-    <section id="view-ciclo" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 3 · Próximo</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Seguimiento por 4 Fases & Autocuidado</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          Cálculo automático de tu fase actual (Menstrual, Folicular, Ovulatoria, Lútea), registro de síntomas y consejos de nutrición y ejercicio.
-        </p>
-      </div>
-    </section>
-
-    <section id="view-diario" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px;">
-        <span class="ed-pill" style="margin-bottom: 10px;">Paso 4 · Próximo</span>
-        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Diario Multimodal & Notas Rápidas</h3>
-        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
-          Cápsula diaria con texto, fotos Polaroid y notas de voz grabadas en el teléfono, más tu bloc de notas libres.
-        </p>
-      </div>
-    </section>
-
-    <section id="view-estudio" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="ed-card" style="padding: 22px; display: flex; flex-direction: column; gap: 18px;">
-        <div>
-          <span class="ed-pill" style="margin-bottom: 8px;">Estudio Visual</span>
-          <h3 class="font-serif-ed" style="font-size: 30px; margin: 0;">Dirección de Arte & Seguridad</h3>
+      <!-- BLOQUE A: RECORDATORIOS RECURRENTES (SUPLEMENTOS, RUTINAS) -->
+      <div class="ed-card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <span class="ed-pill" style="background: var(--accent-3); color: #1E1E1C;">Rutinas & Suplementos</span>
+            <h3 class="font-serif-ed" style="font-size: 25px; margin: 6px 0 0 0;">Recordatorios Recurrentes</h3>
+          </div>
+          <button type="button" onclick="toggleRecurringForm()" class="ed-btn-soft">+ Nuevo fijo</button>
         </div>
 
-        <div>
-          <label class="font-mono-ed" style="display: block; font-size: 10px; text
+        <!-- Formulario desplegable para crear un recordatorio recurrente -->
+        <form id="recurring-form" class="hidden" style="background: var(--bg-elevated); padding: 14px; border-radius: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <input type="text" id="rec-title" class="ed-input" placeholder="Ej. Tomar suplementos, cambiar sábanas..." required />
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Frecuencia</label>
+              <select id="rec-freq" class="ed-select" onchange="updateRecFreqUI()">
+                <option value="daily">Todos los días</option>
+                <option value="weekly">Días de la semana</option>
+                <option value="monthly">Un día cada mes</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Momento (opcional)</label>
+              <input type="text" id="rec-time" class="ed-input" placeholder="Ej. Mañana / 09:00" />
+            </div>
+          </div>
+
+          <!-- Selector días semana -->
+          <div id="rec-weekly-box" class="hidden">
+            <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 6px;">Elige qué días aparece:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="day-chip selected" data-day="1" onclick="toggleDayChip(this)">Lun</button>
+              <button type="button" class="day-chip" data-day="2" onclick="toggleDayChip(this)">Mar</button>
+              <button type="button" class="day-chip" data-day="3" onclick="toggleDayChip(this)">Mié</button>
+              <button type="button" class="day-chip" data-day="4" onclick="toggleDayChip(this)">Jue</button>
+              <button type="button" class="day-chip" data-day="5" onclick="toggleDayChip(this)">Vie</button>
+              <button type="button" class="day-chip" data-day="6" onclick="toggleDayChip(this)">Sáb</button>
+              <button type="button" class="day-chip" data-day="0" onclick="toggleDayChip(this)">Dom</button>
+            </div>
+          </div>
+
+          <!-- Selector día del mes -->
+          <div id="rec-monthly-box" class="hidden">
+            <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Día del mes (1 al 31):</label>
+            <input type
