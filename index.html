@@ -1,1 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F6F3EC" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ARCHIVO // 23 — Edición Personal</title>
+  <link rel="icon" id="pwa-icon" type="image/svg+xml" href="" />
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="" />
+  <link rel="manifest" id="pwa-manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
+  <style>
+    :root {
+      --bg-paper: #F6F3EC;
+      --bg-card: #FCFBF7;
+      --bg-elevated: #EFECE3;
+      --ink: #1E1E1C;
+      --ink-muted: #66635B;
+      --line: rgba(30, 30, 28, 0.14);
+      --line-strong: rgba(30, 30, 28, 0.28);
+      --accent-1: #9EB384;
+      --accent-2: #E8B4B8;
+      --accent-3: #F2D388;
+      --accent-4: #A7C4BC;
+      --shadow-soft: 0 10px 30px -10px rgba(30, 30, 28, 0.08);
+    }
+
+    body.theme-dark {
+      --bg-paper: #161615;
+      --bg-card: #1F1F1D;
+      --bg-elevated: #282825;
+      --ink: #EAE6DF;
+      --ink-muted: #9E9A90;
+      --line: rgba(234, 230, 223, 0.14);
+      --line-strong: rgba(234, 230, 223, 0.28);
+      --shadow-soft: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    body.palette-terracotta {
+      --accent-1: #D48C70;
+      --accent-2: #E6B89C;
+      --accent-3: #EAD2AC;
+      --accent-4: #9CAFB7;
+    }
+
+    body.palette-studio {
+      --accent-1: #8FA998;
+      --accent-2: #C9B1BD;
+      --accent-3: #E5D4A1;
+      --accent-4: #9BB1C4;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .aura-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+    }
+    body.theme-dark .aura-orb { opacity: 0.16; }
+
+    .font-serif-ed { font-family: 'Instrument Serif', Georgia, serif; }
+    .font-mono-ed { font-family: 'Space Mono', monospace; }
+
+    .ed-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .scallop-divider {
+      height: 12px;
+      width: 100%;
+      background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--line-strong) 7.5px, var(--line-strong) 8.5px, transparent 9px);
+      background-size: 20px 12px;
+      background-repeat: repeat-x;
+      opacity: 0.55;
+    }
+
+    .ed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--bg-elevated);
+      color: var(--ink);
+    }
+
+    .ed-input, .ed-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .ed-input:focus, .ed-select:focus { border-color: var(--ink); }
+
+    .ed-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg-paper);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .ed-btn:active { transform: scale(0.98); }
+
+    .ed-btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ed-btn-soft:active { transform: scale(0.98); }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      transition: opacity 0.2s ease;
+    }
+    .task-row.done { opacity: 0.55; }
+    .task-row.done .task-title { text-decoration: line-through; }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: transparent;
+      color: #1E1E1C;
+    }
+    .check-circle.checked {
+      background: var(--accent-1);
+    }
+
+    .day-chip {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .day-chip.selected {
+      background: var(--accent-3);
+      color: #1E1E1C;
+      font-weight: 700;
+      border-color: #1E1E1C;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .cal-cell.other-month { opacity: 0.3; }
+    .cal-cell.is-today { border: 2px solid var(--ink); font-weight: 700; }
+    .cal-cell.selected {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      color: #1E1E1C;
+      font-weight: 700;
+    }
+    .cal-dots { display: flex; gap: 3px; height: 5px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      z-index: 50;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 18px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      color: #1E1E1C;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <div class="aura-orb" style="width: 340px; height: 340px; top: -90px; right: -80px; background: var(--accent-2);"></div>
+  <div class="aura-orb" style="width: 320px; height: 320px; bottom: 40px; left: -100px; background: var(--accent-1);"></div>
+
+  <!-- PANTALLA 1: ACCESO PRIVADO (SIN HUELLA, RÁPIDO) -->
+  <main id="lock-screen" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; z-index: 2;">
+    <div class="ed-card" style="width: 100%; max-width: 410px; padding: 30px 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <span class="ed-pill">100% Offline</span>
+        <span class="font-mono-ed" style="font-size: 11px; color: var(--ink-muted);">USO PERSONAL</span>
+      </div>
+
+      <div id="brand-emblem" style="width: 64px; height: 64px; margin-bottom: 12px;"></div>
+
+      <h1 class="font-serif-ed" style="font-size: 44px; line-height: 0.95; margin: 0 0 8px 0; font-style: italic;">Archivo // 23</h1>
+      <p id="lock-subtitle" style="font-size: 14px; color: var(--ink-muted); margin: 0 0 20px 0; line-height: 1.5;">
+        Tu espacio privado de organización diaria, ciclo y recuerdos. Guardado solo en este dispositivo.
+      </p>
+
+      <div class="scallop-divider" style="margin-bottom: 18px;"></div>
+
+      <form id="setup-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Tu nombre o alias</label>
+          <input type="text" id="setup-name" class="ed-input" placeholder="Ej. Clara" required />
+        </div>
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">Crea tu contraseña o PIN</label>
+          <input type="password" id="setup-pass" class="ed-input" placeholder="Mínimo 4 caracteres" minlength="4" required />
+        </div>
+        <button type="submit" class="ed-btn" style="width: 100%; margin-top: 4px;">Entrar a mi archivo</button>
+      </form>
+
+      <form id="unlock-form" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+        <label class="font-mono-ed" style="font-size: 10px; text-transform: uppercase; color: var(--ink-muted);">Introduce tu contraseña o PIN</label>
+        <input type="password" id="unlock-pass" class="ed-input" placeholder="••••••••" required />
+        <p id="unlock-error" class="font-mono-ed hidden" style="font-size: 11px; color: #B83256; margin: 0;"></p>
+        <button type="submit" class="ed-btn" style="width: 100%;">Abrir archivo</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: APLICACIÓN PRINCIPAL -->
+  <div id="app-shell" class="hidden" style="max-width: 660px; margin: 0 auto; padding: 18px 16px 110px 16px; position: relative; z-index: 2;">
+    
+    <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+          <span class="ed-pill" id="header-date-pill">HOY</span>
+          <span class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted);" id="header-progress-text">0% COMPLETADO</span>
+        </div>
+        <h2 class="font-serif-ed" style="font-size: 36px; line-height: 1; margin: 0;">Hola, <span id="user-display-name" style="font-style: italic;">Archivo</span></h2>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" onclick="switchTab('estudio')" class="ed-btn-soft" style="padding: 10px 12px;" title="Estudio Visual">
+          <span id="icon-palette" style="width: 18px; height: 18px; display: inline-flex;"></span>
+        </button>
+        <button type="button" onclick="lockApp()" class="ed-btn-soft" style="padding: 10px 12px;" title="Bloquear">
+          <span id="icon-lock" style="width: 18px; height: 18px; display: inline-flex;"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VISTA 1: HOY (MISIONES + RECORDATORIOS RECURRENTES) -->
+    <section id="view-hoy" class="tab-view" style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <div class="ed-card" style="padding: 18px 20px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px;">
+          <div>
+            <span class="ed-pill" id="level-badge" style="margin-bottom: 6px;">NIVEL 1 · EN MARCHA</span>
+            <h3 class="font-serif-ed" style="font-size: 26px; margin: 0;">Tu hoja de ruta de hoy</h3>
+            <p id="daily-quote" style="font-size: 13px; color: var(--ink-muted); margin: 4px 0 0 0;">Paso a paso, sin prisas pero con intención.</p>
+          </div>
+          <div style="position: relative; width: 64px; height: 64px; flex-shrink: 0;">
+            <svg viewBox="0 0 36 36" style="width: 64px; height: 64px; transform: rotate(-90deg);">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--line-strong)" stroke-width="3" />
+              <path id="progress-ring-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span id="progress-ring-pct" class="font-mono-ed" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="today-events-card" class="ed-card hidden" style="padding: 18px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span class="ed-pill" style="background: var(--accent-2); color: #1E1E1C;">Agenda de hoy</span>
+          <button type="button" onclick="switchTab('agenda')" class="font-mono-ed" style="background: none; border: none; color: var(--ink-muted); font-size: 11px; text-decoration: underline; cursor: pointer;">Ver mes</button>
+        </div>
+        <div id="today-events-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+
+      <div class="ed-card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <span class="ed-pill" style="background: var(--accent-3); color: #1E1E1C;">Rutinas & Suplementos</span>
+            <h3 class="font-serif-ed" style="font-size: 25px; margin: 6px 0 0 0;">Recordatorios Recurrentes</h3>
+          </div>
+          <button type="button" onclick="toggleRecurringForm()" class="ed-btn-soft">+ Nuevo fijo</button>
+        </div>
+
+        <form id="recurring-form" class="hidden" style="background: var(--bg-elevated); padding: 14px; border-radius: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <input type="text" id="rec-title" class="ed-input" placeholder="Ej. Tomar suplementos, cambiar sábanas..." required />
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Frecuencia</label>
+              <select id="rec-freq" class="ed-select" onchange="updateRecFreqUI()">
+                <option value="daily">Todos los días</option>
+                <option value="weekly">Días de la semana</option>
+                <option value="monthly">Un día cada mes</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Momento (opcional)</label>
+              <input type="text" id="rec-time" class="ed-input" placeholder="Ej. Mañana / 09:00" />
+            </div>
+          </div>
+
+          <div id="rec-weekly-box" class="hidden">
+            <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 6px;">Elige qué días aparece:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" class="day-chip selected" data-day="1" onclick="toggleDayChip(this)">Lun</button>
+              <button type="button" class="day-chip" data-day="2" onclick="toggleDayChip(this)">Mar</button>
+              <button type="button" class="day-chip" data-day="3" onclick="toggleDayChip(this)">Mié</button>
+              <button type="button" class="day-chip" data-day="4" onclick="toggleDayChip(this)">Jue</button>
+              <button type="button" class="day-chip" data-day="5" onclick="toggleDayChip(this)">Vie</button>
+              <button type="button" class="day-chip" data-day="6" onclick="toggleDayChip(this)">Sáb</button>
+              <button type="button" class="day-chip" data-day="0" onclick="toggleDayChip(this)">Dom</button>
+            </div>
+          </div>
+
+          <div id="rec-monthly-box" class="hidden">
+            <label class="font-mono-ed" style="font-size: 10px; color: var(--ink-muted); display: block; margin-bottom: 4px;">Día del mes (1 al 31):</label>
+            <input type="number" id="rec-monthday" class="ed-input" min="1" max="31" value="1" />
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="submit" class="ed-btn" style="flex: 1;">Guardar recordatorio</button>
+            <button type="button" onclick="toggleRecurringForm()" class="ed-btn-soft">Cancelar</button>
+          </div>
+        </form>
+
+        <div id="recurring-today-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div id="recurring-all-manager" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong);"></div>
+        <button type="button" id="btn-manage-rec" onclick="toggleManageRecurring()" class="font-mono-ed" style="margin-top: 10px; background: none; border: none; color: var(--ink-muted); font-size: 11px; text-decoration: underline; cursor: pointer; padding: 0;">
+          Ver o editar todos mis recordatorios fijos
+        </button>
+      </div>
+
+      <div class="ed-card" style="padding: 20px;">
+        <span class="ed-pill" style="background: var(--accent-1); color: #1E1E1C;">Misiones Puntuales</span>
+        <h3 class="font-serif-ed" style="font-size: 25px; margin: 6px 0 12px 0;">Tareas de hoy</h3>
+
+        <form id="task-form" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="task-title" class="ed-input" placeholder="Añadir misión para hoy..." required />
+            <button type="submit" class="ed-btn" style="padding: 12px 16px;">+</button>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <label style="font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--bg-elevated); padding: 5px 10px; border-radius: 999px; cursor: pointer;">
+              <input type="radio" name="task-cat" value="Misión clave" checked style="accent-color: #1E1E1C;" /> Misión clave
+            </label>
+            <label style="font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--bg-elevated); padding: 5px 10px; border-radius: 999px; cursor: pointer;">
+              <input type="radio" name="task-cat" value="Vida adulta" style="accent-color: #1E1E1C;" /> Vida adulta
+            </label>
+            <label style="font-size: 12px; display: inline-flex; align-items: center; gap: 5px; background: var(--bg-elevated); padding: 5px 10px; border-radius: 999px; cursor: pointer;">
+              <input type="radio" name="task-cat" value="Autocuidado" style="accent-color: #1E1E1C;" /> Autocuidado
+            </label>
+          </div>
+        </form>
+
+        <div id="tasks-today-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: AGENDA (CALENDARIO MENSUAL, QUEDADAS Y FESTIVOS) -->
+    <section id="view-agenda" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="ed-card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <button type="button" onclick="changeCalMonth(-1)" class="ed-btn-soft">←</button>
+          <h3 id="cal-month-title" class="font-serif-ed" style="font-size: 28px; margin: 0; text-transform: capitalize;">Mes Año</h3>
+          <button type="button" onclick="changeCalMonth(1)" class="ed-btn-soft">→</button>
+        </div>
+
+        <div class="cal-grid font-mono-ed" style="text-align: center; font-size: 10px; color: var(--ink-muted); margin-bottom: 6px;">
+          <div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div>
+        </div>
+        <div id="cal-days-grid" class="cal-grid"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px;" class="font-mono-ed">
+          <span style="display: inline-flex; align-items: center; gap: 5px;"><span class="cal-dot" style="background: var(--accent-2);"></span> Quedada</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px;"><span class="cal-dot" style="background: var(--accent-4);"></span> Evento / Cita</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px;"><span class="cal-dot" style="background: var(--accent-3);"></span> Festivo / Libre</span>
+        </div>
+      </div>
+
+      <div class="ed-card" style="padding: 20px;">
+        <span class="ed-pill" id="selected-cal-date-label">DÍA SELECCIONADO</span>
+        <h3 class="font-serif-ed" style="font-size: 25px; margin: 6px 0 12px 0;">Planes y Festivos del día</h3>
+
+        <form id="event-form" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+          <input type="text" id="ev-title" class="ed-input" placeholder="Ej. Cena con amigas, dentista, festivo..." required />
+          <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 8px;">
+            <select id="ev-type" class="ed-select">
+              <option value="quedada">Quedada / Ocio</option>
+              <option value="evento">Evento / Cita adulta</option>
+              <option value="festivo">Festivo / No trabajo</option>
+            </select>
+            <input type="time" id="ev-time" class="ed-input" />
+          </div>
+          <button type="submit" class="ed-btn" style="width: 100%;">Añadir al calendario</button>
+        </form>
+
+        <div id="selected-day-events-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: CICLO (PRÓXIMO PASO 3) -->
+    <section id="view-ciclo" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="ed-card" style="padding: 22px;">
+        <span class="ed-pill" style="margin-bottom: 10px;">Paso 3 · Próximo</span>
+        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Seguimiento por 4 Fases & Autocuidado</h3>
+        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
+          En cuanto me des el visto bueno a este Paso 2, activamos aquí el seguimiento de tu periodo (Menstrual, Folicular, Ovulatoria, Lútea) con registro de síntomas y consejos de alimentación y ejercicio.
+        </p>
+      </div>
+    </section>
+
+    <!-- VISTA 4: DIARIO & NOTAS (PRÓXIMO PASO 4) -->
+    <section id="view-diario" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="ed-card" style="padding: 22px;">
+        <span class="ed-pill" style="margin-bottom: 10px;">Paso 4 · Próximo</span>
+        <h3 class="font-serif-ed" style="font-size: 28px; margin: 0 0 8px 0;">Diario Multimodal & Notas Rápidas</h3>
+        <p style="font-size: 14px; color: var(--ink-muted); margin: 0; line-height: 1.55;">
+          Aquí añadiremos tu cápsula diaria con fotos Polaroid, grabadora de voz y texto, junto con tu bloc de notas rápidas.
+        </p>
+      </div>
+    </section>
+
+    <!-- VISTA 5: ESTUDIO VISUAL & COPIAS DE SEGURIDAD -->
+    <section id="view-estudio" class="tab-view hidden" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="ed-card" style="padding: 22px; display: flex; flex-direction: column; gap: 18px;">
+        <div>
+          <span class="ed-pill" style="margin-bottom: 8px;">Estudio Visual</span>
+          <h3 class="font-serif-ed" style="font-size: 30px; margin: 0;">Estética & Respaldo Local</h3>
+        </div>
+
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;">Modo de lectura</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button type="button" onclick="setDarkMode(false)" class="ed-btn-soft">Papel Crema (Día)</button>
+            <button type="button" onclick="setDarkMode(true)" class="ed-btn-soft">Tinta Carbón (Noche)</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;">Paleta Risográfica</label>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+            <button type="button" onclick="setPalette('default')" class="ed-btn-soft" style="font-size: 11px;">Oliva & Rosa</button>
+            <button type="button" onclick="setPalette('terracotta')" class="ed-btn-soft" style="font-size: 11px;">Terracota</button>
+            <button type="button" onclick="setPalette('studio')" class="ed-btn-soft" style="font-size: 11px;">Salvia & Malva</button>
+          </div>
+        </div>
+
+        <div class="scallop-divider"></div>
+
+        <div>
+          <label class="font-mono-ed" style="display: block; font-size: 10px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;">Copia de seguridad en tu teléfono</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button type="button" onclick="exportBackup()" class="ed-btn-soft">Exportar datos</button>
+            <label class="ed-btn-soft" style="cursor: pointer;">
+              Importar copia
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="hoy" onclick="switchTab('hoy')">
+        <span id="nav-icon-hoy" style="width: 20px; height: 20px;"></span>
+        <span>Hoy</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="agenda" onclick="switchTab('agenda')">
+        <span id="nav-icon-agenda" style="width: 20px; height: 20px;"></span>
+        <span>Agenda</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="ciclo" onclick="switchTab('ciclo')">
+        <span id="nav-icon-ciclo" style="width: 20px; height: 20px;"></span>
+        <span>Ciclo</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="diario" onclick="switchTab('diario')">
+        <span id="nav-icon-diario" style="width: 20px; height: 20px;"></span>
+        <span>Diario</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const SVGS = {
+      emblem: '<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="68" height="54" rx="14" fill="var(--accent-2)" stroke="var(--ink)" stroke-width="2"/><path d="M6 26C6 19.3726 11.3726 14 18 14H31L37 22H62C68.6274 22 74 27.3726 74 34V54C74 61.732 67.732 68 60 68H20C12.268 68 6 61.732 6 54V26Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2"/><circle cx="40" cy="45" r="11" fill="var(--accent-3)" stroke="var(--ink)" stroke-width="1.8"/><path d="M40 31V34M40 56V59M26 45H29M51 45H54" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      hoy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-4.5"/></svg>',
+      agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+      ciclo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9c0-4.97-4.03-9-9-9Z"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9"/></svg>',
+      diario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a2 2 0 0 1-2-2V4Z"/><path d="M9 9h6M9 13h4"/></svg>',
+      palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/></svg>',
+      lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+      check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><path d="M3.5 8.5l3 3 6-6.5"/></svg>'
+    };
+
+    function injectIcons() {
+      document.getElementById('brand-emblem').innerHTML = SVGS.emblem;
+      document.getElementById('nav-icon-hoy').innerHTML = SVGS.hoy;
+      document.getElementById('nav-icon-agenda').innerHTML = SVGS.agenda;
+      document.getElementById('nav-icon-ciclo').innerHTML = SVGS.ciclo;
+      document.getElementById('nav-icon-diario').innerHTML = SVGS.diario;
+      document.getElementById('icon-palette').innerHTML = SVGS.palette;
+      document.getElementById('icon-lock').innerHTML = SVGS.lock;
+    }
+
+    const STORE_KEY = 'archivo23_personal_data_v2';
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function addDaysISO(iso, days) {
+      const parts = iso.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2] + days);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    let appState = loadState();
+    let calViewDate = new Date();
+    let selectedCalISO = getTodayISO();
+    let showAllRecurring = false;
+
+    function simpleHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'h_' + Math.abs(hash).toString(16) + '_' + str.length;
+    }
+
+    function applyTheme() {
+      if (!appState || !appState.profile) return;
+      document.body.classList.toggle('theme-dark', !!appState.profile.darkMode);
+      document.body.classList.remove('palette-terracotta', 'palette-studio');
+      if (appState.profile.palette && appState.profile.palette !== 'default') {
+        document.body.classList.add('palette-' + appState.profile.palette);
+      }
+      document.getElementById('meta-theme-color').content = appState.profile.darkMode ? '#161615' : '#F6F3EC';
+    }
+
+    function setDarkMode(isDark) {
+      appState.profile.darkMode = isDark;
+      saveState(appState);
+      applyTheme();
+    }
+
+    function setPalette(pal) {
+      appState.profile.palette = pal;
+      saveState(appState);
+      applyTheme();
+    }
+
+    function enterApp() {
+      document.getElementById('lock-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-display-name').textContent = appState.profile.name || 'Archivo';
+      const todayLabel = new Date().toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+      document.getElementById('header-date-pill').textContent = todayLabel;
+      renderTodayView();
+      renderCalendar();
+    }
+
+    function lockApp() {
+      document.getElementById('unlock-pass').value = '';
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + tabName).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'hoy') renderTodayView();
+      if (tabName === 'agenda') renderCalendar();
+    }
+
+    function toggleRecurringForm() {
+      document.getElementById('recurring-form').classList.toggle('hidden');
+    }
+
+    function updateRecFreqUI() {
+      const freq = document.getElementById('rec-freq').value;
+      document.getElementById('rec-weekly-box').classList.toggle('hidden', freq !== 'weekly');
+      document.getElementById('rec-monthly-box').classList.toggle('hidden', freq !== 'monthly');
+    }
+
+    function toggleDayChip(btn) {
+      btn.classList.toggle('selected');
+    }
+
+    function isRecurringDueToday(rec, dateObj) {
+      if (rec.freq === 'daily') return true;
+      if (rec.freq === 'weekly') {
+        const dow = dateObj.getDay();
+        return Array.isArray(rec.daysOfWeek) && rec.daysOfWeek.includes(dow);
+      }
+      if (rec.freq === 'monthly') {
+        return dateObj.getDate() === Number(rec.monthDay || 1);
+      }
+      return false;
+    }
+
+    function toggleRecurringDoneToday(recId) {
+      const todayISO = getTodayISO();
+      if (!appState.recurringDone[todayISO]) appState.recurringDone[todayISO] = [];
+      const idx = appState.recurringDone[todayISO].indexOf(recId);
+      if (idx >= 0) {
+        appState.recurringDone[todayISO].splice(idx, 1);
+      } else {
+        appState.recurringDone[todayISO].push(recId);
+      }
+      saveState(appState);
+      renderTodayView();
+    }
+
+    function deleteRecurring(recId) {
+      appState.recurring = appState.recurring.filter(r => r.id !== recId);
+      saveState(appState);
+      renderTodayView();
+    }
+
+    function toggleManageRecurring() {
+      showAllRecurring = !showAllRecurring;
+      renderTodayView();
+    }
+
+    function toggleTaskDone(taskId) {
+      const t = appState.tasks.find(x => x.id === taskId);
+      if (t) {
+        t.done = !t.done;
+        saveState(appState);
+        renderTodayView();
+      }
+    }
+
+    function postponeTaskTomorrow(taskId) {
+      const t = appState.tasks.find(x => x.id === taskId);
+      if (t) {
+        t.date = addDaysISO(getTodayISO(), 1);
+        saveState(appState);
+        renderTodayView();
+      }
+    }
+
+    function deleteTask(taskId) {
+      appState.tasks = appState.tasks.filter(x => x.id !== taskId);
+      saveState(appState);
+      renderTodayView();
+    }
+
+    function renderTodayView() {
+      const todayISO = getTodayISO();
+      const now = new Date();
+      const doneRecIds = appState.recurringDone[todayISO] || [];
+
+      const todayEvents = appState.events.filter(ev => ev.date === todayISO);
+      const evCard = document.getElementById('today-events-card');
+      const evList = document.getElementById('today-events-list');
+      if (todayEvents.length > 0) {
+        evCard.classList.remove('hidden');
+        evList.innerHTML = todayEvents.map(ev => {
+          const color = ev.type === 'quedada' ? 'var(--accent-2)' : (ev.type === 'festivo' ? 'var(--accent-3)' : 'var(--accent-4)');
+          const label = ev.type === 'quedada' ? 'Quedada' : (ev.type === 'festivo' ? 'Festivo / Libre' : 'Evento');
+          return '<div class="task-row" style="border-left: 4px solid ' + color + ';">' +
+            '<div><strong style="font-size:14px;">' + escapeHtml(ev.title) + '</strong>' +
+            '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + label + (ev.time ? ' · ' + ev.time : '') + '</div></div>' +
+            '</div>';
+        }).join('');
+      } else {
+        evCard.classList.add('hidden');
+      }
+
+      const dueRecs = appState.recurring.filter(r => isRecurringDueToday(r, now));
+      const recContainer = document.getElementById('recurring-today-list');
+      if (dueRecs.length === 0) {
+        recContainer.innerHTML = '<p style="font-size:13px; color:var(--ink-muted); margin:0;">Aún no tienes rutinas fijas para hoy. Pulsa <strong>+ Nuevo fijo</strong> para añadir suplementos o hábitos diarios.</p>';
+      } else {
+        recContainer.innerHTML = dueRecs.map(r => {
+          const isDone = doneRecIds.includes(r.id);
+          const freqLabel = r.freq === 'daily' ? 'Diario' : (r.freq === 'weekly' ? 'Semanal' : 'Día ' + r.monthDay);
+          return '<div class="task-row ' + (isDone ? 'done' : '') + '">' +
+            '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleRecurringDoneToday('' + r.id + '')">' +
+              '<span class="check-circle ' + (isDone ? 'checked' : '') + '">' + (isDone ? SVGS.check : '') + '</span>' +
+              '<div><div class="task-title" style="font-size:14px; font-weight:500;">' + escapeHtml(r.title) + '</div>' +
+              '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + freqLabel + (r.time ? ' · ' + escapeHtml(r.time) : '') + '</div></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      const managerEl = document.getElementById('recurring-all-manager');
+      const btnManage = document.getElementById('btn-manage-rec');
+      btnManage.classList.toggle('hidden', appState.recurring.length === 0);
+      if (showAllRecurring && appState.recurring.length > 0) {
+        managerEl.classList.remove('hidden');
+        managerEl.innerHTML = '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted); margin-bottom:8px;">TODOS TUS RECORDATORIOS FIJOS:</div>' +
+          appState.recurring.map(r => '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:13px;">' +
+            '<span>' + escapeHtml(r.title) + '</span>' +
+            '<button type="button" onclick="deleteRecurring('' + r.id + '')" class="font-mono-ed" style="background:none; border:none; color:#B83256; font-size:11px; cursor:pointer;">Borrar</button>' +
+          '</div>').join('');
+      } else {
+        managerEl.classList.add('hidden');
+      }
+
+      const todayTasks = appState.tasks.filter(t => t.date === todayISO);
+      const taskContainer = document.getElementById('tasks-today-list');
+      if (todayTasks.length === 0) {
+        taskContainer.innerHTML = '<p style="font-size:13px; color:var(--ink-muted); margin:0;">Sin misiones puntuales todavía. Añade arriba lo que quieras resolver hoy.</p>';
+      } else {
+        taskContainer.innerHTML = todayTasks.map(t => {
+          return '<div class="task-row ' + (t.done ? 'done' : '') + '">' +
+            '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleTaskDone('' + t.id + '')">' +
+              '<span class="check-circle ' + (t.done ? 'checked' : '') + '">' + (t.done ? SVGS.check : '') + '</span>' +
+              '<div><div class="task-title" style="font-size:14px; font-weight:500;">' + escapeHtml(t.title) + '</div>' +
+              '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + escapeHtml(t.category || 'Misión') + '</div></div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              (!t.done ? '<button type="button" onclick="postponeTaskTomorrow('' + t.id + '')" class="font-mono-ed" style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:8px; padding:4px 7px; font-size:10px; color:var(--ink); cursor:pointer;" title="Pasar a mañana">Mañana</button>' : '') +
+              '<button type="button" onclick="deleteTask('' + t.id + '')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:12px; cursor:pointer;">×</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      const totalItems = dueRecs.length + todayTasks.length;
+      const doneItems = dueRecs.filter(r => doneRecIds.includes(r.id)).length + todayTasks.filter(t => t.done).length;
+      const pct = totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
+
+      document.getElementById('progress-ring-path').setAttribute('stroke-dasharray', pct + ', 100');
+      document.getElementById('progress-ring-pct').textContent = pct + '%';
+      document.getElementById('header-progress-text').textContent = pct + '% COMPLETADO';
+
+      const badge = document.getElementById('level-badge');
+      const quote = document.getElementById('daily-quote');
+      if (totalItems === 0) {
+        badge.textContent = 'LIENZO EN BLANCO';
+        quote.textContent = 'Añade tus rutinas fijas o misiones clave para empezar.';
+      } else if (pct === 100) {
+        badge.textContent = 'DÍA COMPLETADO · 100%';
+        quote.textContent = 'Todo resuelto. Ahora toca descansar sin culpa.';
+      } else if (pct >= 50) {
+        badge.textContent = 'BUEN RITMO · ' + doneItems + '/' + totalItems;
+        quote.textContent = 'Más de la mitad del camino hecho.';
+      } else {
+        badge.textContent = 'EN MARCHA · ' + doneItems + '/' + totalItems;
+        quote.textContent = 'Cada pequeño paso suma en tu día.';
+      }
+    }
+
+    function changeCalMonth(delta) {
+      calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
+      renderCalendar();
+    }
+
+    function selectCalDay(iso) {
+      selectedCalISO = iso;
+      renderCalendar();
+    }
+
+    function deleteEvent(evId) {
+      appState.events = appState.events.filter(e => e.id !== evId);
+      saveState(appState);
+      renderCalendar();
+      renderTodayView();
+    }
+
+    function renderCalendar() {
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      const monthTitle = calViewDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      document.getElementById('cal-month-title').textContent = monthTitle;
+
+      const firstDay = new Date(year, month, 1);
+      let startOffset = firstDay.getDay() - 1;
+      if (startOffset < 0) startOffset = 6;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayISO = getTodayISO();
+      const grid = document.getElementById('cal-days-grid');
+      let html = '';
+
+      for (let i = 0; i < startOffset; i++) {
+        html += '<div class="cal-cell other-month"></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const dayEvents = appState.events.filter(e => e.date === iso);
+        const dotsHtml = dayEvents.slice(0, 3).map(e => {
+          const c = e.type === 'quedada' ? 'var(--accent-2)' : (e.type === 'festivo' ? 'var(--accent-3)' : 'var(--accent-4)');
+          return '<span class="cal-dot" style="background:' + c + ';"></span>';
+        }).join('');
+
+        const cls = 'cal-cell' + (iso === todayISO ? ' is-today' : '') + (iso === selectedCalISO ? ' selected' : '');
+        html += '<button type="button" class="' + cls + '" onclick="selectCalDay('' + iso + '')">' +
+          '<span>' + d + '</span>' +
+          '<span class="cal-dots">' + dotsHtml + '</span>' +
+        '</button>';
+      }
+      grid.innerHTML = html;
+
+      const parts = selectedCalISO.split('-').map(Number);
+      const selDateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      document.getElementById('selected-cal-date-label').textContent = selDateObj.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+
+      const selEvents = appState.events.filter(e => e.date === selectedCalISO);
+      const listEl = document.getElementById('selected-day-events-list');
+      if (selEvents.length === 0) {
+        listEl.innerHTML = '<p style="font-size:13px; color:var(--ink-muted); margin:0;">Nada anotado para este día.</p>';
+      } else {
+        listEl.innerHTML = selEvents.map(ev => {
+          const color = ev.type === 'quedada' ? 'var(--accent-2)' : (ev.type === 'festivo' ? 'var(--accent-3)' : 'var(--accent-4)');
+          const label = ev.type === 'quedada' ? 'Quedada' : (ev.type === 'festivo' ? 'Festivo / No trabajo' : 'Evento / Cita');
+          return '<div class="task-row" style="border-left: 4px solid ' + color + ';">' +
+            '<div><strong style="font-size:14px;">' + escapeHtml(ev.title) + '</strong>' +
+            '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + label + (ev.time ? ' · ' + ev.time : '') + '</div></div>' +
+            '<button type="button" onclick="deleteEvent('' + ev.id + '')" class="font-mono-ed" style="background:none; border:none; color:var(--ink-muted); font-size:14px; cursor:pointer;">×</button>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'archivo23_copia_' + getTodayISO() + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.profile) {
+            appState = parsed;
+            saveState(appState);
+            applyTheme();
+            renderTodayView();
+            renderCalendar();
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function setupPWA() {
+      const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#F6F3EC"/><circle cx="60" cy="60" r="36" fill="#E8B4B8"/><circle cx="60" cy="60" r="18" fill="#F2D388"/></svg>';
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+      document.getElementById('pwa-icon').href = iconUrl;
+      document.getElementById('apple-touch-icon').href = iconUrl;
+      const manifest = {
+        name: 'Archivo // 23',
+        short_name: 'Archivo 23',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#F6F3EC',
+        theme_color: '#F6F3EC',
+        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+      };
+      document.getElementById('pwa-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      injectIcons();
+      setupPWA();
+
+      if (!appState || !appState.profile) {
+        document.getElementById('setup-form').classList.remove('hidden');
+        document.getElementById('unlock-form').classList.add('hidden');
+      } else {
+        applyTheme();
+        document.getElementById('setup-form').classList.add('hidden');
+        document.getElementById('unlock-form').classList.remove('hidden');
+        document.getElementById('lock-subtitle').textContent = 'Archivo privado de ' + appState.profile.name + '. Introduce tu clave para entrar.';
+      }
+
+      document.getElementById('setup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('setup-name').value.trim();
+        const pass = document.getElementById('setup-pass').value;
+        appState = {
+          profile: { name: name, passHash: simpleHash(pass), darkMode: false, palette: 'default' },
+          recurring: [],
+          recurringDone: {},
+          tasks: [],
+          events: []
+        };
+        saveState(appState);
+        enterApp();
+      });
+
+      document.getElementById('unlock-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('unlock-pass').value;
+        if (simpleHash(pass) === appState.profile.passHash) {
+          document.getElementById('unlock-error').classList.add('hidden');
+          enterApp();
+        } else {
+          const err = document.getElementById('unlock-error');
+          err.textContent = 'Contraseña incorrecta.';
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('recurring-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('rec-title').value.trim();
+        const freq = document.getElementById('rec-freq').value;
+        const time = document.getElementById('rec-time').value.trim();
+        const daysOfWeek = Array.from(document.querySelectorAll('#rec-weekly-box .day-chip.selected')).map(b => Number(b.dataset.day));
+        const monthDay = Number(document.getElementById('rec-monthday').value || 1);
+
+        appState.recurring.push({
+          id: 'rec_' + Date.now(),
+          title: title,
+          freq: freq,
+          time: time,
+          daysOfWeek: daysOfWeek,
+          monthDay: monthDay
+        });
+        saveState(appState);
+        document.getElementById('rec-title').value = '';
+        document.getElementById('rec-time').value = '';
+        toggleRecurringForm();
+        renderTodayView();
+      });
+
+      document.getElementById('task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('task-title').value.trim();
+        const cat = document.querySelector('input[name="task-cat"]:checked').value;
+        appState.tasks.push({
+          id: 'tsk_' + Date.now(),
+          title: title,
+          category: cat,
+          date: getTodayISO(),
+          done: false
+        });
+        saveState(appState);
+        document.getElementById('task-title').value = '';
+        renderTodayView();
+      });
+
+      document.getElementById('event-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('ev-title').value.trim();
+        const type = document.getElementById('ev-type').value;
+        const time = document.getElementById('ev-time').value;
+        appState.events.push({
+          id: 'ev_' + Date.now(),
+          date: selectedCalISO,
+          title: title,
+          type: type,
+          time: time
+        });
+        saveState(appState);
+        document.getElementById('ev-title').value = '';
+        document.getElementById('ev-time').value = '';
+        renderCalendar();
+        renderTodayView();
+      });
+    });
+  </script>
+</body>
+</html>
