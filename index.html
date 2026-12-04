@@ -807,7 +807,7 @@
           const isDone = doneRecIds.includes(r.id);
           const freqLabel = r.freq === 'daily' ? 'Diario' : (r.freq === 'weekly' ? 'Semanal' : 'Día ' + r.monthDay);
           return '<div class="task-row ' + (isDone ? 'done' : '') + '">' +
-            '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleRecurringDoneToday('' + r.id + '')">' +
+          '<div style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;" onclick="toggleRecurringDoneToday(\'' + r.id + '\')">' +
               '<span class="check-circle ' + (isDone ? 'checked' : '') + '">' + (isDone ? SVGS.check : '') + '</span>' +
               '<div><div class="task-title" style="font-size:14px; font-weight:500;">' + escapeHtml(r.title) + '</div>' +
               '<div class="font-mono-ed" style="font-size:10px; color:var(--ink-muted);">' + freqLabel + (r.time ? ' · ' + escapeHtml(r.time) : '') + '</div></div>' +
